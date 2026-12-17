@@ -1,2 +1,2 @@
+import QuantumWasserstein.CostClasses
 import QuantumWasserstein.FourLabels
-import QuantumWasserstein.Nestedness

@@ -1,17 +1,17 @@
 /-
 SPDX-License-Identifier: MIT
 -/
+import QuantumWasserstein.PowerRange
 import QuantumWasserstein.Subunit
 import QuantumWasserstein.ThresholdCuts
 
-/-! The finished finite classical range and its spectral assembly. -/
+/-! The full finite classical theorem and its spectral assembly. -/
 
 set_option autoImplicit false
 
 namespace QuantumWasserstein
 
-/-- The statement of the paper's classical theorem for finite powers.
-This definition does not assert that the full theorem has been proved. -/
+/-- The statement of the paper's classical theorem for finite powers. -/
 def ClassicalNestedness : Prop :=
   ∀ (n : ℕ) (p q : ℝ), 0 < p → p ≤ q →
     ∀ x : Fin n → ℝ, InLineCone q (linePower p x)
@@ -33,5 +33,22 @@ theorem nonunit_finite_spectral {n : ℕ} {E : Type*} [AddCommMonoid E] [Module 
     ∃ m : ℕ, ∃ z : Fin m → Fin n → ℝ,
       spectralCost P p x = ∑ k, spectralCost P q (z k) :=
   finiteSpectralReduction P p q hq x (nonunit_mem_lineCone hp hp1 hq x)
+
+/-- The paper's classical nestedness theorem for all finite positive powers. -/
+theorem classicalNestedness : ClassicalNestedness := by
+  intro n p q hp hpq x
+  rcases lt_or_eq_of_le hpq with h | rfl
+  · by_cases hp1 : p ≤ 1
+    · exact nonunit_mem_lineCone hp hp1 (hp.trans h) x
+    · exact superunit_mem_lineCone (lt_of_not_ge hp1) h x
+  · exact linePower_mem_self p x
+
+/-- The full finite-power identity on a supplied joint spectral family. -/
+theorem nested_finite_spectral {n : ℕ} {E : Type*} [AddCommMonoid E] [Module ℝ E]
+    (P : Fin n → Fin n → E) {p q : ℝ} (hp : 0 < p) (hpq : p ≤ q)
+    (x : Fin n → ℝ) :
+    ∃ m : ℕ, ∃ z : Fin m → Fin n → ℝ,
+      spectralCost P p x = ∑ k, spectralCost P q (z k) :=
+  finiteSpectralReduction P p q (hp.trans_le hpq) x (classicalNestedness n p q hp hpq x)
 
 end QuantumWasserstein

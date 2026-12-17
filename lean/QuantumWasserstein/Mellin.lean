@@ -127,6 +127,24 @@ private theorem ramp_right (p q t : ℝ) (ht : t ∈ Ioi (1 : ℝ)) :
     _ = _ := by rw [← Real.rpow_add ht0, sub_add_cancel]
   rw [rampProfile, ite_eq_right (not_le_of_gt ht), mul_sub, h₁, mul_comm _ ((q - 1) / (q + 1))]
 
+/-- Integrability of the normalized outer ramp profile. -/
+theorem rampMellin_integrable (p q : ℝ) (hp : 1 < p) (hpq : p < q) :
+    IntegrableOn (fun t => t ^ (-p - 1) * rampProfile q t) (Ioi 0) := by
+  let c : ℝ := (q - 1) / (q + 1)
+  have h1 : IntervalIntegrable (fun t : ℝ => t ^ (q - p - 1)) volume 0 1 :=
+    intervalIntegral.intervalIntegrable_rpow' (by linarith : -1 < q - p - 1)
+  have h2 : IntervalIntegrable (fun t : ℝ => t ^ (q - p)) volume 0 1 :=
+    intervalIntegral.intervalIntegrable_rpow' (by linarith : -1 < q - p)
+  have h3 : IntegrableOn (fun t : ℝ => t ^ (-p)) (Ioi 1) :=
+    integrableOn_Ioi_rpow_of_lt (by linarith : -p < -1) zero_lt_one
+  have h4 : IntegrableOn (fun t : ℝ => t ^ (-p - 1)) (Ioi 1) :=
+    integrableOn_Ioi_rpow_of_lt (by linarith : -p - 1 < -1) zero_lt_one
+  rw [← Ioc_union_Ioi_eq_Ioi zero_le_one]
+  exact ((h1.1.sub (h2.1.const_mul c)).congr_fun
+      (fun t ht => (ramp_left p q t ht).symm) measurableSet_Ioc).union
+    ((h3.sub (h4.const_mul c)).congr_fun
+      (fun t ht => (ramp_right p q t ht).symm) measurableSet_Ioi)
+
 /-- Evaluation of the paper's scalar integral I(p,q). -/
 theorem rampMellin (p q : ℝ) (hp : 1 < p) (hpq : p < q) :
     (∫ t in Ioi (0 : ℝ), t ^ (-p - 1) * rampProfile q t) = rampConstant p q := by
