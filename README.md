@@ -10,6 +10,10 @@ The original paper proves the cases $\dim\mathcal H\le3$ and $p'=\infty$. This n
 - $\mathbf C_p=\mathbf C_1$ for all $p\in(0,1]$;
 - the sets are strictly increasing on $[1,\infty)$.
 
+## Prior proof
+
+An earlier unrefereed preprint, *Quantum transport cost cones: exponent monotonicity, sharp operator-norm approximation and the sign of the centred cost* (Anonymous, Zenodo, 15 Nov 2026, [doi:10.5281/zenodo.24261889](https://doi.org/10.5281/zenodo.24261889)), already proves Conjecture 9 in full, including the bound of at most $n(n-1)/2$ terms. It uses the Mendel–Naor snowflake embedding of the line and Ball's compression. The proof below was found independently and takes a different, elementary route, but it is not the first proof.
+
 ## Idea
 
 1. By Lemma 7 of the paper, the question reduces to cones of powers of line semimetrics on finitely many points.

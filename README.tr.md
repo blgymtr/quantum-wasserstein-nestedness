@@ -10,6 +10,10 @@ Kaynak makale $\dim\mathcal H\le3$ ve $p'=\infty$ durumlarını ispatlıyor. Bu 
 - $(0,1]$ aralığında tüm kümeler aynı;
 - $[1,\infty)$ aralığında kümeler kesin olarak büyüyor.
 
+## Önceki ispat
+
+Daha önce yayımlanmış hakemsiz bir ön baskı, *Quantum transport cost cones: exponent monotonicity, sharp operator-norm approximation and the sign of the centred cost* (Anonymous, Zenodo, 15 Nov 2026, [doi:10.5281/zenodo.24261889](https://doi.org/10.5281/zenodo.24261889)), Sanı 9'u en fazla $n(n-1)/2$ terim sınırıyla birlikte tam olarak ispatlıyor. Mendel–Naor gömmesini ve Ball'un sıkıştırmasını kullanıyor. Buradaki ispat bundan bağımsız bulundu ve farklı, daha temel bir yol izliyor; ama ilk ispat değil.
+
 ## Fikir
 
 1. Makalenin Lemma 7'si sayesinde soru, sonlu noktalı doğru yarı-metriklerinin kuvvetlerinden oluşan konilere iniyor.
