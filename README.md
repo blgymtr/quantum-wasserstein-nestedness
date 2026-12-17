@@ -30,6 +30,8 @@ The original paper proves the cases $\dim\mathcal H\le3$ and $p'=\infty$. This n
 
 Requirements: Python 3 with `numpy`, `scipy` and `sympy`. Example: `python scripts/c14_lp.py 4 2 3 41`.
 
+The [Lean companion](lean/README.md) documents the checked finite statements and remaining scope.
+
 ## Status
 
 Not peer reviewed. The argument was found with the help of an AI system (Claude, Anthropic) and was checked step by step and numerically. Corrections are welcome via issues.
