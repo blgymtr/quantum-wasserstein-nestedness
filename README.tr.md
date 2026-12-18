@@ -28,9 +28,38 @@ Daha önce yayımlanmış hakemsiz bir ön baskı, *Quantum transport cost cones
 
 Gereksinim: Python 3 ile `numpy`, `scipy` ve `sympy`.
 
+## Lean formalizasyonu
+
+`lean/` klasöründe ana teoremin Lean 4 formalizasyonu var. Katkı [@kimihiro64](https://github.com/kimihiro64) tarafından [#1](https://github.com/blgymtr/quantum-wasserstein-nestedness/pull/1) ile geldi. Lean ve Mathlib v4.34.0'a sabitli.
+
+Denetlenen başlıca ifadeler (`QuantumWasserstein` ad alanında):
+
+| Tanım | İfade |
+|---|---|
+| `classicalNestedness` | Her sonlu etiket ailesi ve her gerçel $0<p\le q$ için klasik doğru konisinde iç içelik, kesin sonlu tanıkla |
+| `costClass_nested` | Gerçel $0<p\le q$ için $\mathbf C_p(\mathcal H)\subseteq\mathbf C_q(\mathcal H)$ |
+| `costClass_eq_one` | $0<p\le1$ için $\mathbf C_p(\mathcal H)=\mathbf C_1(\mathcal H)$ |
+| `costClass_le_infinity` | $\mathbf C_p(\mathcal H)$, makalenin (28) denklemindeki operatör-normu limit kümesinde |
+| `fourLabel_exact` | `diag(0,1,2,3)` için kesin rasyonel ayrışım |
+
+Lean'de $\mathcal H$ herhangi bir karmaşık Hilbert uzayı. $\mathbf C_p$ ise sonlu spektrumlu, sınırlı, öz-eşlenik sonlu sayıda gözlenebilirden kuruluyor. Sonlu boyutta bu, bütün gözlenebilirler demek.
+
+Denetlemek için:
+
+```
+cd lean
+lake exe cache get
+lake build
+lake env lean Audit.lean
+```
+
+Derleme hatasız ve `sorry` olmadan bitiyor. `Audit.lean`'daki her `#print axioms` satırı yalnız `propext`, `Classical.choice` ve `Quot.sound` gösteriyor. 18 Aralık 2026'da `5a2c21b` commit'inde denetlendi.
+
+Formalize edilmeyenler: terim sayısı için Carathéodory sınırı, kesin içerme ve ıraksama sonuçları, kutrit için alternatif üç terimli formül. Denetlenen ispatlar bunların hiçbirini kullanmıyor. Bölüm bölüm eşleme için [Lean eki](lean/README.md) (İngilizce).
+
 ## Durum
 
-Hakem incelemesinden geçmedi. İspat bir yapay zekâ sisteminin (Claude, Anthropic) yardımıyla bulundu; her adım elle ve sayısal olarak kontrol edildi.
+Hakem incelemesinden geçmedi. Ana teorem Lean'de makineyle denetlendi (yukarıya bakın). İspat bir yapay zekâ sisteminin (Claude, Anthropic) yardımıyla bulundu; her adım elle ve sayısal olarak kontrol edildi.
 
 ## Lisans
 

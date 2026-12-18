@@ -34,11 +34,38 @@ An earlier unrefereed preprint, *Quantum transport cost cones: exponent monotoni
 
 Requirements: Python 3 with `numpy`, `scipy` and `sympy`. Example: `python scripts/c14_lp.py 4 2 3 41`.
 
-The [Lean companion](lean/README.md) documents the checked finite statements and remaining scope.
+## Lean formalization
+
+The `lean/` folder holds a Lean 4 formalization of the main theorem, contributed by [@kimihiro64](https://github.com/kimihiro64) in [#1](https://github.com/blgymtr/quantum-wasserstein-nestedness/pull/1). It pins Lean and Mathlib v4.34.0.
+
+Main checked statements, in namespace `QuantumWasserstein`:
+
+| Declaration | Statement |
+|---|---|
+| `classicalNestedness` | Classical line-cone nestedness for every finite label family and all real $0<p\le q$, with an exact finite witness |
+| `costClass_nested` | $\mathbf C_p(\mathcal H)\subseteq\mathbf C_q(\mathcal H)$ for real $0<p\le q$ |
+| `costClass_eq_one` | $\mathbf C_p(\mathcal H)=\mathbf C_1(\mathcal H)$ for $0<p\le1$ |
+| `costClass_le_infinity` | $\mathbf C_p(\mathcal H)$ lies in the operator-norm limit class, equation (28) of the paper |
+| `fourLabel_exact` | The exact rational decomposition for `diag(0,1,2,3)` |
+
+In Lean, $\mathcal H$ is any complex Hilbert space, and $\mathbf C_p$ is built from finitely many bounded self-adjoint observables with finite spectrum. In finite dimension these are all observables.
+
+To check it:
+
+```
+cd lean
+lake exe cache get
+lake build
+lake env lean Audit.lean
+```
+
+The build finishes with no errors and no `sorry`. Every `#print axioms` line in `Audit.lean` lists only `propext`, `Classical.choice` and `Quot.sound`. This was checked on 18 Dec 2026 at commit `5a2c21b`.
+
+Not formalized: the numerical Carathéodory bound on the number of terms, the strict-inclusion and divergence corollaries, and the alternative three-term qutrit formula. None of them is used by the checked proofs. See the [Lean companion](lean/README.md) for the section-by-section map.
 
 ## Status
 
-Not peer reviewed. The argument was found with the help of an AI system (Claude, Anthropic) and was checked step by step and numerically. Corrections are welcome via issues.
+Not peer reviewed. The main theorem is machine-checked in Lean (see above). The argument was found with the help of an AI system (Claude, Anthropic) and was checked step by step and numerically. Corrections are welcome via issues.
 
 ## License
 
