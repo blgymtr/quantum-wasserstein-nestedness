@@ -1,0 +1,12 @@
+import QuantumWasserstein
+
+#print axioms QuantumWasserstein.isClosed_lineCone
+#print axioms QuantumWasserstein.intervalCut_identity
+#print axioms QuantumWasserstein.rampKernel_integral
+#print axioms QuantumWasserstein.classicalNestedness
+#print axioms QuantumWasserstein.finiteSpectrum_resolution
+#print axioms QuantumWasserstein.quantumCost_decompose
+#print axioms QuantumWasserstein.costClass_nested
+#print axioms QuantumWasserstein.costClass_eq_one
+#print axioms QuantumWasserstein.costClass_le_infinity
+#print axioms QuantumWasserstein.fourLabel_exact

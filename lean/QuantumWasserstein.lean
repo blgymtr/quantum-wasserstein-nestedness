@@ -1,0 +1,2 @@
+import QuantumWasserstein.CostClasses
+import QuantumWasserstein.FourLabels
