@@ -48,6 +48,9 @@ This is Conjecture~9 of \cite{BPTV}. Previously known cases \cite{BPTV}:
 \item $p\le1$ for observables with at most three eigenvalues (Proposition~10);
 \item $p'=\infty$ (Proposition~15).
 \end{itemize}
+An earlier unrefereed preprint \cite{Zenodo} already proves Conjecture~9 in full, by a different route (the Mendel--Naor snowflake embedding and Ball's compression). The proof below was found independently and is elementary, but it is not the first proof.
+
+Theorem~\ref{thm:main}, Theorem~\ref{thm:classical} and the first item of Corollary~\ref{cor:picture} have been formalized in Lean~4 with Mathlib \cite{Lean}; see the final section.
 
 \section{Reduction to line semimetrics}
 
@@ -178,7 +181,9 @@ where
 Nonnegativity of $\alpha$ is equivalent, after normalising $x+y=1$ and putting $a=1/x>1$, to the monotonicity of $r\mapsto a^r-(a-1)^r$, which holds for $r>0$. For $\mathbb C^3$ this is an alternative to \cite[Prop.~12]{BPTV}.
 \end{remark}
 
-\section*{Computational checks and use of AI tools}
+\section*{Formal verification, computational checks and use of AI tools}
+
+A Lean~4 formalization of the main results was contributed by the GitHub user kimihiro64 \cite{Lean}. It checks Theorem~\ref{thm:classical}, the reduction of Lemma~\ref{lem:reduction} in the direction used here, Theorem~\ref{thm:main} for finite $p\le p'$ and for $p'=\infty$, and the equality $\bC_p(\cH)=\bC_1(\cH)$ for $0<p\le1$. In the formalization $\cH$ is any complex Hilbert space, and the cost classes are built from finite sets of bounded self-adjoint operators with finite spectra, as in Section~1. With Lean and Mathlib v4.34.0 the project builds without errors or \texttt{sorry}, and the audited theorems depend only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The bound on the number of terms, the strictness part of Corollary~\ref{cor:picture} and the divergence corollary are not formalized.
 
 The argument was found with the assistance of an AI system (Claude, Anthropic). All steps were checked by the author. The accompanying scripts:
 \begin{itemize}
@@ -193,5 +198,7 @@ The argument was found with the assistance of an AI system (Claude, Anthropic). 
 \bibitem{BPTV24} G.~Bunth, J.~Pitrik, T.~Titkos, D.~Virosztek, \emph{On the metric property of quantum Wasserstein divergences}, Phys.\ Rev.\ A \textbf{110}, 022211 (2024).
 \bibitem{DPT} G.~De~Palma, D.~Trevisan, \emph{Quantum optimal transport with quantum channels}, Ann.\ Henri Poincar\'e \textbf{22}, 3199 (2021).
 \bibitem{Wirth} M.~Wirth, \emph{Triangle inequality for a quantum Wasserstein divergence}, arXiv:2511.20450 (2025).
+\bibitem{Zenodo} Anonymous, \emph{Quantum transport cost cones: exponent monotonicity, sharp operator-norm approximation and the sign of the centred cost}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24261889}{doi:10.5281/zenodo.24261889}.
+\bibitem{Lean} kimihiro64, \emph{Lean~4 formalization of the nestedness theorem}, folder \texttt{lean/} of \url{https://github.com/blgymtr/quantum-wasserstein-nestedness} (2026).
 \end{thebibliography}
 \end{document}
