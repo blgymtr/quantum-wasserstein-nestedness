@@ -14,10 +14,10 @@ Kaynak makale $\dim\mathcal H\le3$ ve $p'=\infty$ durumlarını ispatlıyor. Bu 
 
 Daha önce iki ispat var. İkisi de 15 Kasım 2026 tarihli, ikisi de hakemden geçmedi.
 
-1. **En erken iddia:** `the-omega-institute/trureturing` deposundaki [#30875](https://github.com/the-omega-institute/trureturing/pull/30875) numaralı çekme isteği, 15 Kasım 2026'da birleşti. Bu, içermenin sonlu üsler ($0<p\le q<\infty$) için her karmaşık Hilbert uzayında Lean 4 formalizasyonu. $|x-y|^p$ için bir sinüs integrali gösterimi ve sonlu moment ayrışımı kullanıyor. $p'=\infty$ durumu makalenin Önerme 15'inden geliyor.
-2. Birkaç saat sonra yayımlanan ön baskı: *Quantum transport cost cones: exponent monotonicity, sharp operator-norm approximation and the sign of the centred cost* (Anonymous, Zenodo, 15 Nov 2026, [doi:10.5281/zenodo.24261889](https://doi.org/10.5281/zenodo.24261889)). Sanı 9'u en fazla $n(n-1)/2$ terim sınırıyla birlikte tam olarak ispatlıyor; Mendel–Naor gömmesini ve Ball'un sıkıştırmasını kullanıyor.
+1. **En erken iddia:** `the-omega-institute/trureturing` deposundaki [#30875](https://github.com/the-omega-institute/trureturing/pull/30875) numaralı çekme isteği, 15 Kasım 2026'da 15:08 UTC'de birleşti. Bu, içermenin sonlu üsler ($0<p\le q<\infty$) için Lean 4 ispatı; $|x-y|^p$ için bir sinüs integrali gösterimi ve sonlu moment ayrışımı kullanıyor. Maliyeti transpozsuz cebirsel tensör çarpımında tanımlı; makalenin operatörleriyle bağlantı düz yazıyla gerekçelendiriliyor. $p'=\infty$ durumu makalenin Önerme 15'inden geliyor. Bu ispatın üreteç sayılarıyla yazılmış hâli sonra çıktı (H. Ma ve W. Zhang, Zenodo, 3 Ara 2026, [doi:10.5281/zenodo.24768016](https://doi.org/10.5281/zenodo.24768016)).
+2. Aynı gün daha sonra yayımlanan ön baskı: *Quantum transport cost cones: exponent monotonicity, sharp operator-norm approximation and the sign of the centred cost* (Anonymous, Zenodo, 15 Nov 2026, [doi:10.5281/zenodo.24261889](https://doi.org/10.5281/zenodo.24261889)). Sanı 9'u en fazla $n(n-1)/2$ terim sınırıyla birlikte tam olarak ispatlıyor; Mendel–Naor gömmesini ve Ball'un sıkıştırmasını kullanıyor.
 
-Buradaki ispat bunlardan bağımsız bulundu ve farklı, daha temel bir yol izliyor; ama ilk ispat değil. [C14](https://openquantumproblems.com/p/C14) kaydı üç ispatı bu sırayla listeliyor.
+Buradaki ispat bunlardan bağımsız bulundu ve farklı, daha temel bir yol izliyor; ama ilk ispat değil. [C14](https://openquantumproblems.com/p/C14) kaydı üç ispatı bu sırayla listeliyor. Kayıttaki "Lean verified" rozeti `lean/` klasöründeki formalizasyona dayanıyor (aşağıya bakın); o formalizasyon içermeyi makalenin operatörleri için tamamlanmış tensör çarpımında ifade ediyor.
 
 ## Fikir
 
