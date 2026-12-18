@@ -48,7 +48,7 @@ This is Conjecture~9 of \cite{BPTV}. Previously known cases \cite{BPTV}:
 \item $p\le1$ for observables with at most three eigenvalues (Proposition~10);
 \item $p'=\infty$ (Proposition~15).
 \end{itemize}
-An earlier unrefereed preprint \cite{Zenodo} already proves Conjecture~9 in full, by a different route (the Mendel--Naor snowflake embedding and Ball's compression). The proof below was found independently and is elementary, but it is not the first proof.
+Conjecture~9 has two earlier, unrefereed proofs, both from 15 November 2026. The earliest claim we know of is a Lean~4 formalization merged into the trureturing repository \cite{Trureturing}; it proves the inclusion for finite exponents in every complex Hilbert space via a sine-integral representation of $|x-y|^p$ and a finite moment decomposition, with $p'=\infty$ coming from Proposition~15. A preprint posted a few hours later \cite{Zenodo} also proves Conjecture~9 in full, by a different route (the Mendel--Naor snowflake embedding and Ball's compression). The proof below was found independently and is elementary, but it is not the first proof.
 
 Theorem~\ref{thm:main}, Theorem~\ref{thm:classical} and the first item of Corollary~\ref{cor:picture} have been formalized in Lean~4 with Mathlib \cite{Lean}; see the final section.
 
@@ -198,6 +198,7 @@ The argument was found with the assistance of an AI system (Claude, Anthropic). 
 \bibitem{BPTV24} G.~Bunth, J.~Pitrik, T.~Titkos, D.~Virosztek, \emph{On the metric property of quantum Wasserstein divergences}, Phys.\ Rev.\ A \textbf{110}, 022211 (2024).
 \bibitem{DPT} G.~De~Palma, D.~Trevisan, \emph{Quantum optimal transport with quantum channels}, Ann.\ Henri Poincar\'e \textbf{22}, 3199 (2021).
 \bibitem{Wirth} M.~Wirth, \emph{Triangle inequality for a quantum Wasserstein divergence}, arXiv:2511.20450 (2025).
+\bibitem{Trureturing} the-omega-institute/trureturing, \emph{Settle BPTV Conjecture 9: finite-order quantum cost cones are monotone}, pull request \#30875, merged 15 November 2026, \url{https://github.com/the-omega-institute/trureturing/pull/30875}.
 \bibitem{Zenodo} Anonymous, \emph{Quantum transport cost cones: exponent monotonicity, sharp operator-norm approximation and the sign of the centred cost}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24261889}{doi:10.5281/zenodo.24261889}.
 \bibitem{Lean} kimihiro64, \emph{Lean~4 formalization of the nestedness theorem}, folder \texttt{lean/} of \url{https://github.com/blgymtr/quantum-wasserstein-nestedness} (2026).
 \end{thebibliography}

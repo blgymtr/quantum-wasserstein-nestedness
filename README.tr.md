@@ -10,9 +10,14 @@ Kaynak makale $\dim\mathcal H\le3$ ve $p'=\infty$ durumlarını ispatlıyor. Bu 
 - $(0,1]$ aralığında tüm kümeler aynı;
 - $[1,\infty)$ aralığında kümeler kesin olarak büyüyor.
 
-## Önceki ispat
+## Önceki ispatlar
 
-Daha önce yayımlanmış hakemsiz bir ön baskı, *Quantum transport cost cones: exponent monotonicity, sharp operator-norm approximation and the sign of the centred cost* (Anonymous, Zenodo, 15 Nov 2026, [doi:10.5281/zenodo.24261889](https://doi.org/10.5281/zenodo.24261889)), Sanı 9'u en fazla $n(n-1)/2$ terim sınırıyla birlikte tam olarak ispatlıyor. Mendel–Naor gömmesini ve Ball'un sıkıştırmasını kullanıyor. Buradaki ispat bundan bağımsız bulundu ve farklı, daha temel bir yol izliyor; ama ilk ispat değil.
+Daha önce iki ispat var. İkisi de 15 Kasım 2026 tarihli, ikisi de hakemden geçmedi.
+
+1. **En erken iddia:** `the-omega-institute/trureturing` deposundaki [#30875](https://github.com/the-omega-institute/trureturing/pull/30875) numaralı çekme isteği, 15 Kasım 2026'da birleşti. Bu, içermenin sonlu üsler ($0<p\le q<\infty$) için her karmaşık Hilbert uzayında Lean 4 formalizasyonu. $|x-y|^p$ için bir sinüs integrali gösterimi ve sonlu moment ayrışımı kullanıyor. $p'=\infty$ durumu makalenin Önerme 15'inden geliyor.
+2. Birkaç saat sonra yayımlanan ön baskı: *Quantum transport cost cones: exponent monotonicity, sharp operator-norm approximation and the sign of the centred cost* (Anonymous, Zenodo, 15 Nov 2026, [doi:10.5281/zenodo.24261889](https://doi.org/10.5281/zenodo.24261889)). Sanı 9'u en fazla $n(n-1)/2$ terim sınırıyla birlikte tam olarak ispatlıyor; Mendel–Naor gömmesini ve Ball'un sıkıştırmasını kullanıyor.
+
+Buradaki ispat bunlardan bağımsız bulundu ve farklı, daha temel bir yol izliyor; ama ilk ispat değil. [C14](https://openquantumproblems.com/p/C14) kaydı üç ispatı bu sırayla listeliyor.
 
 ## Fikir
 

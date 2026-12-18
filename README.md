@@ -10,9 +10,14 @@ The original paper proves the cases $\dim\mathcal H\le3$ and $p'=\infty$. This n
 - $\mathbf C_p=\mathbf C_1$ for all $p\in(0,1]$;
 - the sets are strictly increasing on $[1,\infty)$.
 
-## Prior proof
+## Prior proofs
 
-An earlier unrefereed preprint, *Quantum transport cost cones: exponent monotonicity, sharp operator-norm approximation and the sign of the centred cost* (Anonymous, Zenodo, 15 Nov 2026, [doi:10.5281/zenodo.24261889](https://doi.org/10.5281/zenodo.24261889)), already proves Conjecture 9 in full, including the bound of at most $n(n-1)/2$ terms. It uses the Mendel–Naor snowflake embedding of the line and Ball's compression. The proof below was found independently and takes a different, elementary route, but it is not the first proof.
+Two earlier proofs exist. Both date from 15 Nov 2026 and neither is refereed.
+
+1. **Earliest claim:** pull request [#30875](https://github.com/the-omega-institute/trureturing/pull/30875) in `the-omega-institute/trureturing`, merged on 15 Nov 2026. It is a Lean 4 formalization of the inclusion for finite exponents $0<p\le q<\infty$ in every complex Hilbert space. It uses a sine-integral representation of $|x-y|^p$ and a finite moment decomposition. The case $p'=\infty$ follows from Proposition 15 of the paper.
+2. A preprint posted a few hours later, *Quantum transport cost cones: exponent monotonicity, sharp operator-norm approximation and the sign of the centred cost* (Anonymous, Zenodo, 15 Nov 2026, [doi:10.5281/zenodo.24261889](https://doi.org/10.5281/zenodo.24261889)). It proves Conjecture 9 in full, including the bound of at most $n(n-1)/2$ terms, using the Mendel–Naor snowflake embedding of the line and Ball's compression.
+
+The proof below was found independently and takes a different, elementary route, but it is not the first proof. The [C14](https://openquantumproblems.com/p/C14) entry lists the three proofs in this order.
 
 ## Idea
 
